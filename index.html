@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>adplusredes1 | Monetización Inteligente</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1f, #03050b);
+      font-family: 'Inter', sans-serif;
+      color: #f0f3ff;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .btn, .counter-number {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #FFFFFF, #b9c8ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      margin: 5rem 0;
+    }
+
+    /* Video wrapper */
+    .video-wrapper {
+      background: rgba(10, 20, 40, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      border: 1px solid rgba(90, 150, 255, 0.3);
+      overflow: hidden;
+      box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Botón de bonos comunitarios */
+    .bonus-button-wrapper {
+      text-align: center;
+      margin: 2rem auto 1rem;
+    }
+    .btn-bonus {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(95deg, #f59e0b, #d97706);
+      padding: 1rem 2.2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', monospace;
+      border-radius: 60px;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255,215,0,0.5);
+      backdrop-filter: blur(2px);
+    }
+    .btn-bonus i {
+      font-size: 1.6rem;
+    }
+    .btn-bonus:hover {
+      transform: scale(1.05);
+      background: linear-gradient(95deg, #fbbf24, #f59e0b);
+      box-shadow: 0 0 22px #fbbf24;
+    }
+
+    /* Beneficios grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .benefit-card {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 1.8rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.25s ease;
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease;
+    }
+
+    .benefit-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .benefit-card:hover {
+      border-color: #a855f7;
+      transform: translateY(-8px);
+      background: rgba(25, 40, 65, 0.75);
+    }
+
+    .benefit-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      transition: transform 0.2s;
+    }
+
+    .benefit-card:hover .benefit-icon {
+      transform: scale(1.1);
+    }
+
+    .benefit-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .benefit-card p {
+      color: #cddcff;
+      font-size: 0.95rem;
+    }
+
+    /* Counters */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .counter-item {
+      background: linear-gradient(125deg, rgba(20, 30, 55, 0.7), rgba(10, 18, 35, 0.8));
+      border-radius: 2rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .counter-item i {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(145deg, #f0a3ff, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .counter-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f5f9ff, #c084fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .counter-label {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #b9ceff;
+    }
+
+    .counter-sub {
+      font-size: 0.85rem;
+      color: #8aa3d9;
+      margin-top: 0.5rem;
+    }
+
+    /* Botón ultra pro (registro) */
+    .btn-pro-container {
+      text-align: center;
+      margin: 4rem 0 3rem;
+    }
+
+    .btn-ultra {
+      display: inline-block;
+      background: linear-gradient(95deg, #2563eb, #7c3aed);
+      padding: 1.2rem 2.8rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', monospace;
+      border-radius: 60px;
+      text-decoration: none;
+      color: white;
+      box-shadow: 0 0 15px rgba(59,130,246,0.5), 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.25s ease;
+      animation: pulse-glow 2s infinite;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.5), 0 8px 20px rgba(0,0,0,0.3); transform: scale(1); }
+      70% { box-shadow: 0 0 0 12px rgba(124,58,237,0.2), 0 8px 20px rgba(0,0,0,0.3); transform: scale(1.01); }
+      100% { box-shadow: 0 0 0 0 rgba(124,58,237,0), 0 8px 20px rgba(0,0,0,0.3); transform: scale(1); }
+    }
+
+    .btn-ultra:hover {
+      transform: scale(1.07);
+      background: linear-gradient(95deg, #3b82f6, #9333ea);
+      box-shadow: 0 0 28px #a855f7;
+      animation: none;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(59,130,246,0.3);
+      margin-top: 4rem;
+      padding: 2rem 1rem 1.5rem;
+    }
+
+    .footer-disclaimer {
+      max-width: 1000px;
+      margin: 0 auto 1.5rem auto;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 2rem;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+      color: #b9ceff;
+      border-left: 3px solid #f59e0b;
+    }
+
+    .footer-disclaimer p {
+      margin: 0.4rem 0;
+    }
+
+    .footer-disclaimer strong {
+      color: #facc15;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8ca3cf;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(255,255,255,0.15);
+    }
+
+    .logo {
+      text-align: center;
+      padding: 2rem 0 1rem;
+    }
+    .logo h1 {
+      font-size: 3rem;
+      background: linear-gradient(125deg, #fff, #9b6eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .logo span {
+      font-size: 1rem;
+      color: #8bb3ff;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 1.2rem; }
+      h2 { font-size: 2rem; }
+      .btn-ultra, .btn-bonus { font-size: 1rem; padding: 0.8rem 1.5rem; }
+      .counter-number { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">
+    <h1>adplus<span style="color:#c084fc">redes1</span></h1>
+    <span>tráfico real · monetización inteligente</span>
+  </div>
+
+  <!-- VIDEO PRINCIPAL (incrustado con API y redirección) -->
+  <section>
+    <div class="video-wrapper">
+      <div class="video-container">
+        <iframe id="youtube-video"
+          src="https://www.youtube.com/embed/F8Zzjq24vZQ?enablejsapi=1&rel=0&modestbranding=1"
+          title="Video de presentación adplusredes1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVO BOTÓN PARA VIDEO DE BONOS COMUNITARIOS -->
+  <div class="bonus-button-wrapper">
+    <a href="https://youtu.be/bsP2X7qSPAQ" class="btn-bonus" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-gift"></i> 🎁 Bonos por ser parte de nuestra comunidad
+      <i class="fas fa-external-link-alt"></i>
+    </a>
+    <p style="font-size: 0.8rem; margin-top: 0.6rem; color: #fbbf24;">✨ Accede a beneficios exclusivos viendo este video especial</p>
+  </div>
+
+  <!-- BENEFICIOS -->
+  <section>
+    <h2><i class="fas fa-bolt" style="font-size: 2rem; color: #fbbf24;"></i> Beneficios exclusivos</h2>
+    <div class="benefits-grid" id="benefitsGrid">
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-rocket"></i></div><h3>🚀 100 CLICS MENSUALES</h3><p>Recibe tráfico real hacia tu negocio automáticamente, sin complicaciones técnicas.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-envelope-open-text"></i></div><h3>📧 EMAIL MARKETING AUTOMÁTICO</h3><p>Contacta a tus miembros todos los días sin esfuerzo, campañas preconfiguradas.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-map-marker-alt"></i></div><h3>📍 PUBLICIDAD LOCAL</h3><p>Genera prospectos en tu ciudad o estado, segmentación geográfica avanzada.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-coins"></i></div><h3>💰 INGRESO DESDE EL DÍA 1</h3><p>Activa tu cuenta y empiezas inmediatamente, sin esperar períodos de prueba.</p></div>
+    </div>
+  </section>
+
+  <!-- INGRESOS CONTADOR -->
+  <section>
+    <h2><i class="fas fa-chart-line" style="color: #4ade80;"></i> Potencial de ingresos</h2>
+    <div class="counters-grid" id="countersSection">
+      <div class="counter-item"><i class="fas fa-bolt"></i><div class="counter-number" data-target="30">0</div><div class="counter-label">⚡ Gana $30 por cada referido directo</div><div class="counter-sub">comisiones sin límite</div></div>
+      <div class="counter-item"><i class="fas fa-trophy"></i><div class="counter-number" data-target="100">0</div><div class="counter-label">🎯 Bono de $100 semanal</div><div class="counter-sub">por rendimiento destacado</div></div>
+      <div class="counter-item"><i class="fas fa-tree"></i><div class="counter-number" data-target="5">0</div><div class="counter-label">🌳 Ingresos en 5 niveles</div><div class="counter-sub">estructura residual profunda</div></div>
+      <div class="counter-item"><i class="fas fa-chart-simple"></i><div class="counter-number" data-target="19000">0</div><div class="counter-label">📈 Potencial de +$19,000 mensual</div><div class="counter-sub">escala con estrategia</div></div>
+    </div>
+  </section>
+
+  <!-- BOTÓN REGISTRO PRINCIPAL (link Garza70) -->
+  <div class="btn-pro-container">
+    <a href="https://adincomenetwork.com/lc.php?id=Garza70" class="btn-ultra" target="_blank" rel="noopener noreferrer" id="registerButton">
+      <i class="fas fa-user-plus"></i> ÚNETE AHORA Y EMPIEZA HOY
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-disclaimer">
+    <p><strong>⚠️ AVISO IMPORTANTE:</strong> Los resultados no son garantizados. El éxito requiere <strong>disciplina, constancia y estrategia</strong>. Cada persona alcanza metas diferentes según su dedicación.</p>
+    <p><strong>🚫 Para evitar bloqueos en Facebook y otras redes:</strong> No hagas spam, respeta las políticas publicitarias, utiliza contenido orgánico de valor, no promociones enlaces de forma engañosa y construye una comunidad auténtica. La plataforma premia la calidad y consistencia.</p>
+    <p>📌 Este sistema está diseñado para emprendedores que actúan con ética y transparencia.</p>
+  </div>
+  <div class="copyright">
+    © 2025 adplusredes1 | Todos los derechos reservados.  
+    <span style="display: block; font-size: 0.7rem; margin-top: 8px;">adplusredes1 no es una garantía de ingresos pasivos, los resultados dependen del esfuerzo individual.</span>
+  </div>
+</footer>
+
+<script>
+  // ====================================================
+  // 1. YouTube API para video principal: redirección a registro (Garza70) 3 segundos antes del final
+  // ====================================================
+  let player;
+  let redirectionDone = false;
+  let timeCheckInterval = null;
+  const REGISTER_URL = "https://adincomenetwork.com/lc.php?id=Garza70";
+
+  function loadYouTubeAPI() {
+    const script = document.createElement('script');
+    script.src = "https://www.youtube.com/iframe_api";
+    const firstScript = document.getElementsByTagName('script')[0];
+    firstScript.parentNode.insertBefore(script, firstScript);
+  }
+
+  window.onYouTubeIframeAPIReady = function() {
+    const iframe = document.getElementById('youtube-video');
+    if (!iframe) return;
+    player = new YT.Player(iframe, {
+      events: {
+        'onReady': onPlayerReady,
+        'onStateChange': onPlayerStateChange
+      }
+    });
+  };
+
+  function onPlayerReady(event) {
+    console.log("Video principal listo");
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) startTimeMonitoring();
+  }
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.PLAYING) startTimeMonitoring();
+    if (event.data === YT.PlayerState.ENDED) {
+      stopTimeMonitoring();
+      if (!redirectionDone) console.log("Video terminó sin redirección");
+    }
+  }
+
+  function startTimeMonitoring() {
+    if (timeCheckInterval) clearInterval(timeCheckInterval);
+    timeCheckInterval = setInterval(checkTimeRemaining, 500);
+  }
+
+  function stopTimeMonitoring() {
+    if (timeCheckInterval) { clearInterval(timeCheckInterval); timeCheckInterval = null; }
+  }
+
+  function checkTimeRemaining() {
+    if (redirectionDone) { stopTimeMonitoring(); return; }
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    const duration = player.getDuration();
+    const current = player.getCurrentTime();
+    if (!duration || duration === 0) return;
+    const remaining = duration - current;
+    if (remaining <= 3.0 && remaining > 0) {
+      redirectionDone = true;
+      stopTimeMonitoring();
+      console.log("⏰ Redirigiendo al registro (faltan 3 segundos)");
+      window.location.href = REGISTER_URL;
+    }
+  }
+
+  loadYouTubeAPI();
+
+  // ====================================================
+  // 2. Animación beneficios (fade + slide)
+  // ====================================================
+  const benefitCards = document.querySelectorAll('.benefit-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  benefitCards.forEach(card => observer.observe(card));
+  benefitCards.forEach(card => {
+    if (card.getBoundingClientRect().top < window.innerHeight - 100) card.classList.add('show');
+  });
+
+  // ====================================================
+  // 3. Contadores
+  // ====================================================
+  const countersSection = document.getElementById('countersSection');
+  const counters = document.querySelectorAll('.counter-number');
+  let countersStarted = false;
+
+  function startCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'), 10);
+      let current = 0;
+      const step = target / 45;
+      const update = () => {
+        current += step;
+        if (current < target) {
+          counter.innerText = Math.floor(current);
+          requestAnimationFrame(update);
+        } else {
+          if (target === 19000) counter.innerText = "19,000";
+          else if (target === 100) counter.innerText = "100";
+          else if (target === 30) counter.innerText = "30";
+          else if (target === 5) counter.innerText = "5";
+          else counter.innerText = target;
+        }
+      };
+      update();
+    });
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted) {
+        startCounters();
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  if (countersSection) counterObserver.observe(countersSection);
+  if (countersSection && countersSection.getBoundingClientRect().top < window.innerHeight - 100 && !countersStarted) startCounters();
+
+  // ====================================================
+  // 4. Efectos extra (iconos y botón)
+  // ====================================================
+  const icons = document.querySelectorAll('.benefit-icon i, .counter-item i');
+  icons.forEach(icon => {
+    icon.style.transition = 'transform 0.2s';
+    icon.addEventListener('mouseenter', () => icon.style.transform = 'scale(1.2) rotate(2deg)');
+    icon.addEventListener('mouseleave', () => icon.style.transform = 'scale(1) rotate(0deg)');
+  });
+
+  const btn = document.getElementById('registerButton');
+  if (btn) {
+    btn.addEventListener('mouseenter', () => btn.style.animation = 'none');
+    btn.addEventListener('mouseleave', () => btn.style.animation = 'pulse-glow 2s infinite');
+  }
+</script>
+</body>
+</html>
